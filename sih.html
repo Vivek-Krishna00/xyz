@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Data Sanitization Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --danger-color: #ef4444;
+            --danger-dark: #dc2626;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --border-color: #e5e7eb;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 5px 15px -5px rgba(0, 0, 0, 0.04);
+            max-width: 800px;
+            width: 100%;
+            border: 1px solid #e2e8f0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #111827;
+            background-image: linear-gradient(to right, #6b46c1, #4c51bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .step-section {
+            margin-top: 2rem;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .step-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            border-radius: 50%;
+        }
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid var(--border-color);
+            background-color: #f9fafb;
+            resize: vertical;
+            min-height: 120px;
+            font-family: monospace;
+            transition: all 0.2s ease-in-out;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .button {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .button-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .button-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px -1px rgba(0, 0, 0, 0.15);
+        }
+        .button-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        .button-danger:hover {
+            background-color: var(--danger-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px -1px rgba(0, 0, 0, 0.15);
+        }
+        .output-box {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid var(--border-color);
+            background-color: #f9fafb;
+            min-height: 120px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: monospace;
+            color: #4b5563;
+        }
+        .loading-message {
+            text-align: center;
+            font-style: italic;
+            color: #6b7280;
+            padding: 1rem;
+        }
+        .final-message {
+            text-align: center;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--danger-color);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Data Sanitization Sandbox</h1>
+            <p class="text-gray-600 mt-2">Explore data obfuscation and the DoD 5220.22-M secure erasure process.</p>
+        </div>
+        
+        <!-- Step 1: Input -->
+        <div class="step-section">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Enter Data</h2>
+            </div>
+            <textarea id="input-text" placeholder="Type or paste the data you wish to sanitize."></textarea>
+            <div class="button-group">
+                <button class="button button-primary" onclick="scrambleData()">Scramble Data</button>
+            </div>
+        </div>
+        
+        <!-- Step 2: Scrambled Output -->
+        <div class="step-section">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Scrambled Output</h2>
+            </div>
+            <div id="scrambled-output" class="output-box">
+                <p class="loading-message">Click "Scramble Data" to begin the process.</p>
+            </div>
+            <div class="button-group">
+                <button class="button button-primary" onclick="copyToClipboard('scrambled-output')">Copy</button>
+                <button class="button button-danger" onclick="securelyEraseData()">Securely Erase Data</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Sanitized Output -->
+        <div class="step-section">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Sanitized Output</h2>
+            </div>
+            <div id="erased-output" class="output-box">
+                <p class="loading-message">This box will show the result after secure erasure.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Global variable to hold the scrambled data in memory
+        let scrambledData = null;
+
+        /**
+         * Simulates the scrambling of data by randomly flipping bits.
+         */
+        function scrambleData() {
+            const inputText = document.getElementById('input-text').value;
+            const scrambledOutput = document.getElementById('scrambled-output');
+            const erasedOutput = document.getElementById('erased-output');
+            
+            // Validate input
+            if (inputText.trim() === '') {
+                scrambledOutput.innerHTML = '<p class="loading-message">Please enter some data to scramble.</p>';
+                return;
+            }
+
+            // Display a loading message during the simulated process
+            scrambledOutput.innerHTML = '<p class="loading-message">Scrambling data...</p>';
+            erasedOutput.innerHTML = '<p class="loading-message">Ready for secure erasure.</p>';
+
+            // Use a timeout to simulate processing time and show the loading state
+            setTimeout(() => {
+                const encoder = new TextEncoder();
+                const data = new Uint8Array(encoder.encode(inputText));
+
+                for (let i = 0; i < data.length; i++) {
+                    let byte = data[i];
+                    for (let j = 0; j < 8; j++) {
+                        if (Math.random() < 0.5) {
+                            byte = byte ^ (1 << j);
+                        }
+                    }
+                    data[i] = byte;
+                }
+
+                scrambledData = data;
+                const decoder = new TextDecoder();
+                const scrambledText = decoder.decode(scrambledData);
+                scrambledOutput.textContent = scrambledText;
+            }, 1000);
+        }
+
+        /**
+         * Simulates the three-pass DoD 5220.22-M secure erasure process.
+         */
+        function securelyEraseData() {
+            const erasedOutput = document.getElementById('erased-output');
+
+            if (!scrambledData) {
+                erasedOutput.innerHTML = '<p class="loading-message">Please scramble the data first.</p>';
+                return;
+            }
+
+            erasedOutput.innerHTML = '<p class="loading-message">Starting DoD 5220.22-M secure erasure...</p>';
+
+            // Simulate a short delay for each pass
+            setTimeout(() => {
+                // Pass 1: Overwrite with all zeros (0x00)
+                erasedOutput.innerHTML = '<p class="loading-message">Pass 1 of 3: Overwriting with 0s...</p>';
+                scrambledData.fill(0x00);
+
+                setTimeout(() => {
+                    // Pass 2: Overwrite with all ones (0xFF)
+                    erasedOutput.innerHTML = '<p class="loading-message">Pass 2 of 3: Overwriting with 1s...</p>';
+                    scrambledData.fill(0xFF);
+
+                    setTimeout(() => {
+                        // Pass 3: Overwrite with random characters
+                        erasedOutput.innerHTML = '<p class="loading-message">Pass 3 of 3: Overwriting with random characters and verifying...</p>';
+                        for (let i = 0; i < scrambledData.length; i++) {
+                            scrambledData[i] = Math.floor(Math.random() * 256);
+                        }
+                        
+                        // Final step: Clear the display to simulate permanent deletion
+                        erasedOutput.textContent = '';
+                        erasedOutput.innerHTML = '<div class="final-message">Data has been permanently and securely erased.</div>';
+                        
+                        document.getElementById('scrambled-output').textContent = '';
+                        scrambledData = null;
+
+                    }, 1000); // Delay for Pass 3
+                }, 1000); // Delay for Pass 2
+            }, 1000); // Delay for Pass 1
+        }
+
+        /**
+         * Copies the content of a specified element to the clipboard.
+         */
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = element.textContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                const message = successful ? 'Copied to clipboard!' : 'Failed to copy.';
+                const originalText = element.textContent;
+                element.textContent = message;
+                setTimeout(() => {
+                    element.textContent = originalText;
+                }, 1500);
+            } catch (err) {
+                console.error('Copy failed:', err);
+                const originalText = element.textContent;
+                element.textContent = 'Copying not supported in this environment.';
+                setTimeout(() => {
+                    element.textContent = originalText;
+                }, 1500);
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+    </script>
+
+</body>
+</html>
